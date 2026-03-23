@@ -1,0 +1,79 @@
+{% extends 'partials/base.html.twig' %}
+
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<h2>Mijn Studievoortgang</h2>
+<div class = 'progressBox'>
+    <p>Behaalde EC: 22,5/60</p>
+</div>
+
+<table class="study-table">
+    <thead>
+    <tr>
+        <th>Vak</th>
+        <th>Kwartaal</th>
+        <th>Toets</th>
+        <th>Cijfer</th>
+        <th>EC</th>
+        <th>Status</th>
+    </tr>
+    </thead>
+
+    <tbody>
+    <tr class="passed">
+        <td>PCO</td>
+        <td>Q1</td>
+        <td>Portfolio</td>
+        <td>7,8</td>
+        <td>2,5</td>
+        <td>Behaald</td>
+    </tr>
+    <tr class="passed">
+        <td>PBA</td>
+        <td>Q1</td>
+        <td>Case Study</td>
+        <td>8,1</td>
+        <td>5</td>
+        <td>Behaald</td>
+    </tr>
+    <tr class="passed">
+        <td>CSB</td>
+        <td>Q1</td>
+        <td>Schriftelijke toets</td>
+        <td>6,3</td>
+        <td>5</td>
+        <td>Behaald</td>
+    </tr>
+    <tr class="passed">
+        <td>OOP</td>
+        <td>Q2</td>
+        <td>Case Study en portfolio</td>
+        <td>7,5</td>
+        <td>10</td>
+        <td>Behaald</td>
+    </tr>
+    <tr>
+        <td>Framework projects</td>
+        <td>Q3 en 4</td>
+        <td>Case Study en portfolio</td>
+        <td></td>
+        <td>15</td>
+        <td>Nog niet beoordeeld</td>
+    <tr>
+        <td>PPD</td>
+        <td>Gehele jaar</td>
+        <td>Portfolio en presentatiemomenten</td>
+        <td></td>
+        <td>12,5</td>
+        <td>Nog niet beoordeeld</td>
+    <tr>
+        <td>BUB</td>
+        <td>Q3 en 4 </td>
+        <td>Presentatievideo</td>
+        <td></td>
+        <td>2,5</td>
+        <td>Nog niet beoordeeld</td>
+    </tr>
+    </tbody>
+</table>
+{% endblock %}
