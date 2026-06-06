@@ -1,0 +1,34 @@
+services:
+  app:
+    build: .
+    ports:
+      - "8080:80"
+    environment:
+      DB_DRIVER: mysql
+      DB_HOST: db
+      DB_NAME: pco_site
+      DB_USER: pco_user
+      DB_PASS: pco_pass
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: mysql:8.0
+    environment:
+      MYSQL_DATABASE: pco_site
+      MYSQL_USER: pco_user
+      MYSQL_PASSWORD: pco_pass
+      MYSQL_ROOT_PASSWORD: root_pass
+    volumes:
+      - pco-mysql:/var/lib/mysql
+      - ./database/mysql:/docker-entrypoint-initdb.d
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  pco-mysql:
+

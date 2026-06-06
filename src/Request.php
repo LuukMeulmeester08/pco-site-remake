@@ -17,6 +17,10 @@ class Request
     /** @var string[] */
     public array $routeParameters = [];
 
+
+    /** @var array<string, mixed> */
+    public array $attributes = [];
+
     /**
      * @param string $method
      * @param string $path
@@ -63,6 +67,17 @@ class Request
                 return $this->postParameters[$key];
             }
             return array($this->postParameters[$key]);
+        }
+        return null;
+    }
+    public function setAttribute(string $key, mixed $value): void
+    {
+        $this->attributes[$key] = $value;
+    }
+    public function getAttribute(string $key): mixed
+    {
+        if (array_key_exists($key, $this->attributes)) {
+            return $this->attributes[$key];
         }
         return null;
     }

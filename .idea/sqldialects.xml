@@ -2,5 +2,9 @@
 <project version="4">
   <component name="SqlDialectMappings">
     <file url="file://$PROJECT_DIR$/database/0_reset.sql" dialect="GenericSQL" />
+    <file url="file://$PROJECT_DIR$/database/1_blogposts.sql" dialect="GenericSQL" />
+    <file url="file://$PROJECT_DIR$/database/2_bio.sql" dialect="GenericSQL" />
+    <file url="file://$PROJECT_DIR$/database/3_progress.sql" dialect="GenericSQL" />
+    <file url="file://$PROJECT_DIR$/database/4_users.sql" dialect="SQLite" />
   </component>
 </project>

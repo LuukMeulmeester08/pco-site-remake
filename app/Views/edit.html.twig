@@ -1,0 +1,25 @@
+{% extends 'partials/base.html.twig' %}
+
+ {% block content %}
+<form method="POST" action="/index/edit">
+
+    <input type="hidden" name="id1" value="{{ bio1.id }}">
+    <input type="hidden" name="id2" value="{{ bio2.id }}">
+    <input type="hidden" name="id3" value="{{ bio3.id }}">
+
+    <label>
+        <textarea name="bio1" rows = '=15' style="width: 100%">{{ bio1.bioinfo }}</textarea>
+    </label>
+
+    <label>
+        <textarea name="bio2" rows="15" style="width: 100%">{{ bio2.bioinfo }}</textarea>
+    </label>
+
+    <label>
+        <textarea name="bio3" rows="15" style="width: 100%">{{ bio3.bioinfo }}</textarea>
+    </label>
+
+    <button type="submit">Opslaan</button>
+
+</form>
+{%endblock %}

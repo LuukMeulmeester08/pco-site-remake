@@ -1,0 +1,4 @@
+database/database.sqlite
+.idea
+.git
+tests

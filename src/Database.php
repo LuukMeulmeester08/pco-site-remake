@@ -9,15 +9,17 @@ class Database
 {
     private PDO $connection;
 
-    private string $name;
 
-    public function __construct(string $name)
+    public function __construct(string $dsn, string $username = '', string $password = '')
     {
-        $this->name = $name;
-        $this->connection = new PDO("sqlite:" . $this->name);
+        $this->connection = new PDO($dsn, $username ?: null, $password ?: null);
         $this->connection->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
         $this->connection->setAttribute(PDO::ATTR_DEFAULT_FETCH_MODE, PDO::FETCH_OBJ);
-        $this->connection->exec('PRAGMA foreign_keys = ON;');
+
+        if (str_starts_with($dsn, 'sqlite:')) {
+            $this->connection->exec('PRAGMA foreign_keys = ON;');
+            $this->connection->exec('PRAGMA journal_mode=DELETE;');
+        }
     }
 
     public function query(string $query): PDOStatement | false

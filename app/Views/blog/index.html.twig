@@ -1,0 +1,32 @@
+
+{% extends "partials/base.html.twig" %}
+
+
+{% block content %}
+    <h1>Blog</h1>
+
+    {% if isOwner %}
+        <a href="/blog/create">Nieuwe post</a>
+    {% endif %}
+
+    {% for post in blogposts %}
+        <div>
+            <h2><a href="/blog/{{ post.id }}">{{ post.title }}</a></h2>
+            <p>{{ post.created_at }} — {{ post.status }}</p>
+
+            {% if isOwner %}
+                <a href="/blog/{{ post.id }}/edit">Bewerken</a>
+
+                {% if post.status == 'draft' %}
+                    <a href="/blog/{{ post.id }}/publish">Publiceren</a>
+                {% else %}
+                    <a href="/blog/{{ post.id }}/unpublish">Depubliceren</a>
+                {% endif %}
+
+                <a href="/blog/{{ post.id }}/delete">Verwijderen</a>
+            {% endif %}
+        </div>
+    {% else %}
+        <p>Nog geen posts.</p>
+    {% endfor %}
+{% endblock %}

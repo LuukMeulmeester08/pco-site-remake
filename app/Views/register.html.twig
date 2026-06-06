@@ -1,0 +1,22 @@
+{% extends "partials/base.html.twig" %}
+
+{% block content %}
+    <h1>Registreren</h1>
+
+    {% if error is defined %}
+        <p style="color: red;">{{ error }}</p>
+    {% endif %}
+
+    <form method="POST" action="/register">
+        <label>Gebruikersnaam
+            <input type="text" name="username" required>
+        </label>
+        <label>Wachtwoord
+            <input type="password" name="password" required>
+        </label>
+        <button type="submit">Registreren</button>
+    </form>
+
+    <p>Al een account? <a href="/login">Inloggen</a></p>
+{% endblock %}
+

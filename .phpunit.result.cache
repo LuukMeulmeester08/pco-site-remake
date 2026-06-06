@@ -1,0 +1,1 @@
+{"version":2,"defects":{"tests\\CourseRepositoryTest::testFindAllReturnsAllCourses":8},"times":{"tests\\CourseRepositoryTest::testFindAllReturnsAllCourses":0.003}}

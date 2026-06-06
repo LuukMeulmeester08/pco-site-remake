@@ -1,0 +1,44 @@
+{% extends "partials/base.html.twig" %}
+
+{% block content %}
+    <h1>Studievoortgang</h1>
+
+
+    <table class="study-table">
+        <thead>
+        <tr>
+            <th>Vak</th>
+            <th>Kwartaal</th>
+            <th>Toets</th>
+            <th>Cijfer</th>
+            <th>EC</th>
+            <th>Gehaald</th>
+            {% if isOwner %}
+                <th>Acties</th>
+            {% endif %}
+        </tr>
+        </thead>
+        <tbody>
+        {% for course in courses %}
+            <tr class="{{ course.passed ? 'passed' : '' }}">
+                <td>{{ course.name }}</td>
+                <td>{{ course.quarter }}</td>
+                <td>{{ course.test }}</td>
+                <td>{{ course.grade }}</td>
+                <td>{{ course.ec }}</td>
+                <td>{{ course.passed ? 'Ja' : 'Nee' }}</td>
+                {% if isOwner %}
+                    <td>
+                        <a href="/progress/{{ course.id }}/edit">Bewerken</a>
+                        <a href="/progress/{{ course.id }}/delete">Verwijderen</a>
+                    </td>
+                {% endif %}
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="7">Nog geen vakken.</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}

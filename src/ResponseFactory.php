@@ -29,6 +29,7 @@ class ResponseFactory
 
         try {
             $response->responseCode = 200;
+            $context['session'] = $_SESSION ?? [];
             $response->body = $this->twig->render($view, $context);
             return $response;
         } catch (\Exception $e) {
@@ -36,6 +37,22 @@ class ResponseFactory
             $response->body = $e->getMessage();
             return $response;
         }
+    }
+
+    public function json(mixed $data, int $statusCode = 200): Response
+    {
+        $response = new Response();
+        $response->responseCode = $statusCode;
+         $json = json_encode($data);
+        if ($json === false) {
+            $response->responseCode = 500;
+            $response->body = '{"Error": "Failed to encode json"}';
+        } else {
+            $response->body = $json;
+        }
+
+        $response->header = "Content-Type: application/json";
+        return $response;
     }
 
     public function notFound(): Response

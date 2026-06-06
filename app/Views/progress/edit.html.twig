@@ -1,0 +1,34 @@
+{% extends "partials/base.html.twig" %}
+
+{% block content %}
+    <h1>Vak bewerken</h1>
+
+    {% if error is defined %}
+        <p style="color: red;">{{ error }}</p>
+    {% endif %}
+
+    <form method="POST" action="/progress/{{ course.id }}/edit">
+        <label>Vaknaam
+            <input type="text" name="name" value="{{ course.name }}" required>
+        </label>
+        <label>Kwartaal
+            <input type="text" name="quarter" value="{{ course.quarter }}">
+        </label>
+        <label>Toets
+            <input type="text" name="test" value="{{ course.test }}">
+        </label>
+        <label>Cijfer
+            <input type="number" name="grade" step="0.1" min="1" max="10" value="{{ course.grade }}">
+        </label>
+        <label>EC
+            <input type="text" name="ec" value="{{ course.ec }}">
+        </label>
+        <label>
+            <input type="checkbox" name="passed" value="1" {{ course.passed ? 'checked' : '' }}>
+            Gehaald
+        </label>
+        <button type="submit">Opslaan</button>
+    </form>
+
+    <a href="/progress">Annuleren</a>
+{% endblock %}

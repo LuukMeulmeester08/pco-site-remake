@@ -1,0 +1,33 @@
+{% extends 'partials/base.html.twig' %}
+
+{% block content %}
+    <h1>Progressie via API</h1>
+
+    <p id="status">Laden...</p>
+
+    <ul id="course-list"></ul>
+
+    <script>
+        async function loadCourses() {
+            try {
+                const response = await fetch('/api/progress');
+                const data = await response.json();
+
+                const courseList = document.getElementById('course-list');
+
+                data.data.forEach(course => {
+                    const list = document.createElement('li');
+                    list.textContent = course.name;
+                    courseList.appendChild(list);
+                });
+
+                document.getElementById('status').style.display = 'none';
+            }
+            catch (error){
+                document.getElementById('status').textContent = 'Fout bij laden van gegevens'
+            }
+        }
+
+        loadCourses();
+    </script>
+{% endblock %}

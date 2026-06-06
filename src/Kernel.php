@@ -25,9 +25,20 @@ class Kernel
         $responseFactory = new ResponseFactory($debugMode, $viewsPath);
         $this->container->set(ResponseFactory::class, $responseFactory);
 
-        $dbName = $this->configManager->get('APP_DB');
-        $database = new Database(__DIR__ . '/../' . $dbName);
+        $dbDriver = $this->configManager->get('DB_DRIVER');
+        if ($dbDriver == 'mysql') {
+            $host = $this->configManager->get('DB_HOST');
+            $name = $this->configManager->get('DB_NAME');
+            $user = $this->configManager->get('DB_USER');
+            $pass = $this->configManager->get('DB_PASS');
+            $dsn = "mysql:host=$host;dbname=$name";
+            $database = new Database($dsn, $user, $pass);
+        } else {
+            $dbName = $this->configManager->get('APP_DB');
+            $database = new Database(__DIR__ . '/../' . $dbName);
+        }
         $this->container->set(Database::class, $database);
+
 
         $this->router = new Router($responseFactory);
     }

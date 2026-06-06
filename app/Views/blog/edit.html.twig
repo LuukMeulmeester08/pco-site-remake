@@ -1,0 +1,21 @@
+{% extends "partials/base.html.twig" %}
+
+{% block content %}
+    <h1>Post bewerken</h1>
+
+    {% if error is defined %}
+        <p style="color: red;">{{ error }}</p>
+    {% endif %}
+
+    <form method="POST" action="/blog/{{ post.id }}/edit">
+        <label>Titel
+            <input type="text" name="title" value="{{ post.title }}" required>
+        </label>
+        <label>Inhoud
+            <textarea name="blog" rows="10" required>{{ post.blog }}</textarea>
+        </label>
+        <button type="submit">Opslaan</button>
+    </form>
+
+    <a href="/blog">Annuleren</a>
+{% endblock %}
